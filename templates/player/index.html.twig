@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Player List{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="text-primary">Players</h1>
+            <a href="{{ path('app_player_new') }}" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Create new
+            </a>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <table id="players-table" class="table table-hover table-striped datatable mb-0" style="width:100%">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Last Name</th>
+                        <th>Age</th>
+                        <th>Position</th>
+                        <th>Team</th>
+                        <th>Tournaments</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody> {# AJAX llenará los datos #}
+                </table>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="{{ path('app_team_index') }}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left-circle"></i> Teams
+            </a>
+            <a href="{{ path('app_tournament_index') }}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-right-circle"></i> Tournaments
+            </a>
+        </div>
+    </div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('build/player.js') }}"></script>
+{% endblock %}

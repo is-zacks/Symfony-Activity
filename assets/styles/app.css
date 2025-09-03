@@ -1,0 +1,5 @@
+@import "~datatables.net-bs5/css/dataTables.bootstrap5.min.css";
+@import "~bootstrap/dist/css/bootstrap.min.css";
+body {
+    background-color: #d4d7de;
+}

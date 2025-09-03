@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Todo List{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1 class="mb-4">Todo List</h1>
+
+        <div class="mb-3">
+            <input type="text" id="new-task" class="form-control" placeholder="Nueva tarea">
+        </div>
+        <button id="add-task" class="btn btn-primary mb-3">Agregar</button>
+
+        <ul id="task-list" class="list-group">
+            <!-- Las tareas aparecerán aquí -->
+        </ul>
+    </div>
+
+    <script>
+        const addBtn = document.getElementById('add-task');
+        const taskInput = document.getElementById('new-task');
+        const taskList = document.getElementById('task-list');
+
+        addBtn.addEventListener('click', () => {
+            const taskText = taskInput.value.trim();
+            if (!taskText) return;
+
+            const li = document.createElement('li');
+            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            li.innerHTML = `
+            <span>${taskText}</span>
+            <button class="btn btn-sm btn-success complete-btn">Completado</button>
+        `;
+
+            taskList.appendChild(li);
+            taskInput.value = '';
+
+            // Marcar como completada
+            li.querySelector('.complete-btn').addEventListener('click', () => {
+                li.querySelector('span').classList.toggle('text-decoration-line-through');
+            });
+        });
+    </script>
+{% endblock %}
