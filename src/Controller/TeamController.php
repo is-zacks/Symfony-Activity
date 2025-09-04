@@ -7,6 +7,7 @@ use App\Form\TeamType;
 use App\Repository\TeamRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -21,6 +22,31 @@ final class TeamController extends AbstractController
             'teams' => $teamRepository->findAll(),
         ]);
     }
+
+    #[Route('/api/teams', name: 'api_teams', methods: ['GET'])]
+    public function apiTeams(TeamRepository $teamRepository): JsonResponse
+    {
+        $teams = $teamRepository->findAllWithRelations();
+
+        $data = [];
+        foreach ($teams as $team) {
+            $data[] = [
+                'id' => $team->getId(),
+                'teamName' => $team->getTeamName(),
+                'city' => $team->getCity(),
+                'players' => implode(', ', $team->getPlayers()->map(fn($p) => $p->getName().' '.$p->getLastName())->toArray()),
+                'tournaments' => implode(', ', $team->getTournaments()->map(fn($t) => $t->getTournamentName())->toArray()),
+                'csrf_token' => $this->container->get('security.csrf.token_manager')
+                    ->getToken('delete'.$team->getId())
+                    ->getValue(),
+            ];
+        }
+
+        return $this->json(['data' => $data]);
+    }
+
+
+
 
     #[Route('/new', name: 'app_team_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
@@ -43,12 +69,27 @@ final class TeamController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_team_show', methods: ['GET'])]
-    public function show(Team $team): Response
+    public function show(int $id, TeamRepository $teamRepository): Response
     {
+        $teams = $teamRepository->findAllWithRelations();
+        $team = null;
+
+        foreach ($teams as $t) {
+            if ($t->getId() === $id) {
+                $team = $t;
+                break;
+            }
+        }
+
+        if (!$team) {
+            throw $this->createNotFoundException('Team not found');
+        }
+
         return $this->render('team/show.html.twig', [
             'team' => $team,
         ]);
     }
+
 
     #[Route('/{id}/edit', name: 'app_team_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Team $team, EntityManagerInterface $entityManager): Response
@@ -68,14 +109,18 @@ final class TeamController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_team_delete', methods: ['POST'])]
-    public function delete(Request $request, Team $team, EntityManagerInterface $entityManager): Response
+    #[Route('/{id}/delete', name: 'app_team_delete', methods: ['POST'])]
+    public function delete(Request $request, Team $team, EntityManagerInterface $em): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$team->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($team);
-            $entityManager->flush();
+        $token = $request->request->get('_token');
+        if ($this->isCsrfTokenValid('delete'.$team->getId(), $token)) {
+            $em->remove($team);
+            $em->flush();
+            return $this->json(['success' => true]);
         }
 
-        return $this->redirectToRoute('app_team_index', [], Response::HTTP_SEE_OTHER);
+        return $this->json(['success' => false], 400);
     }
+
+
 }

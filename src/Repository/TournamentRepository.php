@@ -16,6 +16,20 @@ class TournamentRepository extends ServiceEntityRepository
         parent::__construct($registry, Tournament::class);
     }
 
+
+    public function findAllWithRelations(): array
+    {
+        return $this->createQueryBuilder('t')
+            ->leftJoin('t.teams', 'team')
+            ->addSelect('team')
+            ->leftJoin('team.players', 'p')
+            ->addSelect('p')
+            ->orderBy('t.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+
     //    /**
     //     * @return Tournament[] Returns an array of Tournament objects
     //     */

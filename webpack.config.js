@@ -7,7 +7,9 @@ if (!Encore.isRuntimeEnvironmentConfigured()) {
 }
 
 Encore
-    .addEntry('player', './assets/player.js') // <-- crea el bundle player.js
+    .addEntry('teams', './assets/teams.js')
+    .addEntry('tournaments', './assets/tournaments.js')
+    .addEntry('player', './assets/app.js') // <-- crea el bundle player.js
 
     // directory where compiled assets will be stored
     .setOutputPath('public/build/')

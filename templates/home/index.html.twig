@@ -3,11 +3,39 @@
 {% block title %}Home{% endblock %}
 
 {% block body %}
-    <h1>Home</h1>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Sports Management</h1>
 
-    <div class="mb-3">
-        <a href="{{ path('app_player_index') }}" class="btn btn-primary">Players</a>
-        <a href="{{ path('app_team_index') }}" class="btn btn-secondary">Teams</a>
-        <a href="{{ path('app_tournament_index') }}" class="btn btn-success">Tournaments</a>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="https://picsum.photos/400/250?random=1" class="card-img-top" alt="Players">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Players</h5>
+                        <a href="{{ path('app_player_index') }}" class="btn btn-primary">Go to Players</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="https://picsum.photos/400/250?random=2" class="card-img-top" alt="Teams">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Teams</h5>
+                        <a href="{{ path('app_team_index') }}" class="btn btn-secondary">Go to Teams</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="https://picsum.photos/400/250?random=3" class="card-img-top" alt="Tournaments">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Tournaments</h5>
+                        <a href="{{ path('app_tournament_index') }}" class="btn btn-success">Go to Tournaments</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 {% endblock %}
