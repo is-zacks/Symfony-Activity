@@ -1,5 +1,144 @@
 controllers:
-    resource:
-        path: ../src/Controller/
-        namespace: App\Controller
-    type: attribute
+  resource:
+    path: ../src/Controller/
+    namespace: App\Controller
+  type: attribute
+
+home:
+  path: /{_locale}/
+  controller: App\Controller\HomeController::index
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+
+# Listado de jugadores
+app_player_index:
+  path: /{_locale}/player/
+  controller: App\Controller\PlayerController::index
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+  methods: [GET]
+
+# Crear jugador
+app_player_new:
+  path: /{_locale}/player/new
+  controller: App\Controller\PlayerController::new
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+  methods: [GET, POST]
+
+# Mostrar jugador
+app_player_show:
+  path: /{_locale}/player/{id}
+  controller: App\Controller\PlayerController::show
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+    id: '\d+'
+  methods: [GET]
+
+# Editar jugador
+app_player_edit:
+  path: /{_locale}/player/{id}/edit
+  controller: App\Controller\PlayerController::edit
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+    id: '\d+'
+  methods: [GET, POST]
+
+
+# Listado de equipos
+app_team_index:
+  path: /{_locale}/team/
+  controller: App\Controller\TeamController::index
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+  methods: [GET]
+
+# Crear equipo
+app_team_new:
+  path: /{_locale}/team/new
+  controller: App\Controller\TeamController::new
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+  methods: [GET, POST]
+
+# Mostrar equipo
+app_team_show:
+  path: /{_locale}/team/{id}
+  controller: App\Controller\TeamController::show
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+    id: '\d+'
+  methods: [GET]
+
+# Editar equipo
+app_team_edit:
+  path: /{_locale}/team/{id}/edit
+  controller: App\Controller\TeamController::edit
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+    id: '\d+'
+  methods: [GET, POST]
+
+# Borrar equipo (si tienes formulario de delete)
+app_team_delete:
+  path: /{_locale}/team/{id}/delete
+  controller: App\Controller\TeamController::delete
+  defaults:
+    _locale: 'es'
+  requirements:
+    _locale: 'en|es'
+    id: '\d+'
+  methods: [POST]
+
+app_tournament_index:
+  path: /{_locale}/tournament/
+  controller: App\Controller\TournamentController::index
+  requirements:
+    _locale: 'en|es'
+
+app_tournament_new:
+  path: /{_locale}/tournament/new
+  controller: App\Controller\TournamentController::new
+  requirements:
+    _locale: 'en|es'
+
+app_tournament_show:
+  path: /{_locale}/tournament/{id}
+  controller: App\Controller\TournamentController::show
+  requirements:
+    _locale: 'en|es'
+    id: '\d+'
+
+app_tournament_edit:
+  path: /{_locale}/tournament/{id}/edit
+  controller: App\Controller\TournamentController::edit
+  requirements:
+    _locale: 'en|es'
+    id: '\d+'
+
+app_tournament_delete:
+  path: /{_locale}/tournament/{id}
+  controller: App\Controller\TournamentController::delete
+  methods: [POST]
+  requirements:
+    _locale: 'en|es'
+    id: '\d+'
+

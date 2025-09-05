@@ -1,0 +1,88 @@
+home.title: "Sports Management"
+players.title: "Players"
+players.button: "Go to Players"
+teams.title: "Teams"
+teams.button: "Go to Teams"
+tournaments.title: "Tournaments"
+tournaments.button: "Go to Tournaments"
+
+
+
+
+players.create: "Create new"
+players.name: "Name"
+players.last_name: "Last Name"
+players.age: "Age"
+players.position: "Position"
+players.team: "Team"
+players.tournaments: "Tournaments"
+players.actions: "Actions"
+players.back_teams: "Teams"
+players.go_tournaments: "Tournaments"
+players.delete_confirm: "Are you sure you want to delete this player?"
+players.no_tournaments: "No tournaments"
+
+
+players.edit_title: "Edit Player"
+players.back_list: "Back to list"
+players.update: "Update"
+
+
+players.details_title: "Player Details"
+
+
+players.city: "City"
+
+players.edit: "Edit"
+
+teams:
+  title: "Team Details"
+  id: "ID"
+  name: "Team Name"
+  city: "City"
+  players: "Players"
+  no_players: "No Players Assigned"
+  tournaments: "Tournaments"
+  no_tournaments: "No Tournaments Assigned"
+  back_list: "Back to list"
+  edit: "Edit"
+
+  edit_title: "Edit Team"
+  update: "Update"
+
+  new_title: "Create New Team"
+  save: "Save"
+
+  # messages.en.yaml
+tournament:
+  details: "Tournament Details"
+  name: "Name"
+  start_date: "Start Date"
+  end_date: "End Date"
+  teams: "Teams"
+  players: "Players"
+  no_teams: "No Teams Assigned"
+  no_players: "No Players Assigned"
+  back_to_list: "Back to list"
+  edit: "Edit"
+back_to_list: 'Back To List'
+edit: 'Edit'
+
+
+tournaments:
+  new_title: "New Tournament"
+  create_header: "Create New Tournament"
+  back: "Back to list"
+  save: "Save"
+  tournament_name: "Tournament Name"
+  start_date: "Start Date"
+  end_date: "End Date"
+  teams: "Teams"
+  placeholder_start_date: "dd/mm/yyyy"
+  placeholder_end_date: "dd/mm/yyyy"
+  title_edit: "Edit Tournament"
+  update: "Update"
+
+
+
+

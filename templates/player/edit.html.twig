@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Player{% endblock %}
+{% block title %}{{ 'players.edit_title'|trans }}{% endblock %}
 
 {% block body %}
     <div class="container mt-5">
@@ -8,7 +8,7 @@
             <div class="col-md-6">
                 <div class="card shadow-sm">
                     <div class="card-header bg-warning text-dark">
-                        <h3 class="mb-0">Edit Player</h3>
+                        <h3 class="mb-0">{{ 'players.edit_title'|trans }}</h3>
                     </div>
                     <div class="card-body">
                         {# Renderizamos el formulario con Bootstrap #}
@@ -23,8 +23,12 @@
                         {% endfor %}
 
                         <div class="d-flex justify-content-between">
-                            <a class="btn btn-secondary" href="{{ path('app_player_index') }}">Back to list</a>
-                            <button class="btn btn-warning" type="submit">{{ button_label|default('Update') }}</button>
+                            <a class="btn btn-secondary" href="{{ path('app_player_index', {'_locale': app.request.locale}) }}">
+                                {{ 'players.back_list'|trans }}
+                            </a>
+                            <button class="btn btn-warning" type="submit">
+                                {{ button_label|default('players.update'|trans) }}
+                            </button>
                         </div>
 
                         {{ form_end(form) }}

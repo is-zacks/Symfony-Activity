@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Player List{% endblock %}
+{% block title %}{{ 'players.title'|trans }}{% endblock %}
 
 {% block body %}
     <div class="container mt-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1 class="text-primary">Players</h1>
-            <a href="{{ path('app_player_new') }}" class="btn btn-success">
-                <i class="bi bi-plus-circle"></i> Create new
+            <h1 class="text-primary">{{ 'players.title'|trans }}</h1>
+            <a href="{{ path('app_player_new', {'_locale': app.request.locale}) }}" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> {{ 'players.create'|trans }}
             </a>
         </div>
 
@@ -17,31 +17,37 @@
                     <thead class="table-dark">
                     <tr>
                         <th>#</th>
-                        <th>Name</th>
-                        <th>Last Name</th>
-                        <th>Age</th>
-                        <th>Position</th>
-                        <th>Team</th>
-                        <th>Tournaments</th>
-                        <th class="text-center">Actions</th>
+                        <th>{{ 'players.name'|trans }}</th>
+                        <th>{{ 'players.last_name'|trans }}</th>
+                        <th>{{ 'players.age'|trans }}</th>
+                        <th>{{ 'players.position'|trans }}</th>
+                        <th>{{ 'players.team'|trans }}</th>
+                        <th>{{ 'players.tournaments'|trans }}</th>
+                        <th class="text-center">{{ 'players.actions'|trans }}</th>
                     </tr>
                     </thead>
-                    <tbody></tbody> {# AJAX llenará los datos #}
+                    <tbody></tbody>
                 </table>
             </div>
         </div>
 
         <div class="text-center mt-3">
-            <a href="{{ path('app_team_index') }}" class="btn btn-outline-primary">
-                <i class="bi bi-arrow-left-circle"></i> Teams
+            <a href="{{ path('app_team_index', {'_locale': app.request.locale}) }}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left-circle"></i> {{ 'players.back_teams'|trans }}
             </a>
-            <a href="{{ path('app_tournament_index') }}" class="btn btn-outline-primary">
-                <i class="bi bi-arrow-right-circle"></i> Tournaments
+            <a href="{{ path('app_tournament_index', {'_locale': app.request.locale}) }}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-right-circle"></i> {{ 'players.go_tournaments'|trans }}
             </a>
         </div>
     </div>
 {% endblock %}
 {% block javascripts %}
     {{ parent() }}
-<script src="{{ asset('build/app.js') }}"></script>
+    <script>
+        const trans = {
+            deleteConfirm: '{{ "players.delete_confirm"|trans|e('js') }}',
+            noTournaments: '{{ "players.no_tournaments"|trans|e('js') }}'
+        };
+    </script>
+    <script src="{{ asset('build/app.js') }}"></script>
 {% endblock %}

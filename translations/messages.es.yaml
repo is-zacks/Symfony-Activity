@@ -1,0 +1,83 @@
+home.title: "Gestión Deportiva"
+players.title: "Jugadores"
+players.button: "Ir a Jugadores"
+teams.title: "Equipos"
+teams.button: "Ir a Equipos"
+tournaments.title: "Torneos"
+tournaments.button: "Ir a Torneos"
+
+
+
+players.create: "Crear nuevo"
+players.name: "Nombre"
+players.last_name: "Apellido"
+players.age: "Edad"
+players.position: "Posición"
+players.team: "Equipo"
+players.tournaments: "Torneos"
+players.actions: "Acciones"
+players.back_teams: "Equipos"
+players.go_tournaments: "Torneos"
+players.delete_confirm: "¿Seguro que quieres eliminar este jugador?"
+players.no_tournaments: "Sin torneos"
+
+players.edit_title: "Editar Jugador"
+players.back_list: "Volver a la lista"
+players.update: "Actualizar"
+
+
+
+players.details_title: "Detalles del jugador"
+
+players.city: "Ciudad"
+
+players.edit: "Editar"
+
+
+teams:
+  title: "Detalles del Equipo"
+  id: "ID"
+  name: "Nombre del Equipo"
+  city: "Ciudad"
+  players: "Jugadores"
+  no_players: "No hay jugadores asignados"
+  tournaments: "Torneos"
+  no_tournaments: "No hay torneos asignados"
+  back_list: "Volver a la lista"
+  edit: "Editar"
+
+
+  edit_title: "Editar Equipo"
+  update: "Actualizar"
+
+
+
+  new_title: "Crear Nuevo Equipo"
+  save: "Guardar"
+
+# messages.es.yaml
+tournament:
+  details: "Detalles del Torneo"
+  name: "Nombre"
+  start_date: "Fecha de inicio"
+  end_date: "Fecha de fin"
+  teams: "Equipos"
+  players: "Jugadores"
+  no_teams: "No hay equipos asignados"
+  no_players: "No hay jugadores asignados"
+back_to_list: "Volver a la lista"
+edit: "Editar"
+
+tournaments:
+  new_title: "Nuevo Torneo"
+  create_header: "Crear Nuevo Torneo"
+  back: "Volver a la lista"
+  save: "Guardar"
+  tournament_name: "Nombre del Torneo"
+  start_date: "Fecha de Inicio"
+  end_date: "Fecha de Fin"
+  teams: "Equipos"
+  placeholder_start_date: "dd/mm/aaaa"
+  placeholder_end_date: "dd/mm/aaaa"
+  title_edit: "Editar Torneo"
+  update: "Actualizar"

@@ -1,38 +1,38 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Home{% endblock %}
+{% block title %}{{ 'home.title'|trans }}{% endblock %}
 
 {% block body %}
     <div class="container mt-5">
-        <h1 class="text-center mb-4">Sports Management</h1>
+        <h1 class="text-center mb-4">{{ 'home.title'|trans }}</h1>
 
         <div class="row">
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100">
-                    <img src="https://picsum.photos/400/250?random=1" class="card-img-top" alt="Players">
+                    <img src="https://picsum.photos/400/250?random=1" class="card-img-top" alt="{{ 'players.title'|trans }}">
                     <div class="card-body text-center">
-                        <h5 class="card-title">Players</h5>
-                        <a href="{{ path('app_player_index') }}" class="btn btn-primary">Go to Players</a>
+                        <h5 class="card-title">{{ 'players.title'|trans }}</h5>
+                        <a href="{{ path('app_player_index', {'_locale': app.request.locale}) }}" class="btn btn-primary">{{ 'players.button'|trans }}</a>
                     </div>
                 </div>
             </div>
 
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100">
-                    <img src="https://picsum.photos/400/250?random=2" class="card-img-top" alt="Teams">
+                    <img src="https://picsum.photos/400/250?random=2" class="card-img-top" alt="{{ 'teams.title'|trans }}">
                     <div class="card-body text-center">
-                        <h5 class="card-title">Teams</h5>
-                        <a href="{{ path('app_team_index') }}" class="btn btn-secondary">Go to Teams</a>
+                        <h5 class="card-title">{{ 'teams.title'|trans }}</h5>
+                        <a href="{{ path('app_team_index', {'_locale': app.request.locale}) }}" class="btn btn-secondary">{{ 'teams.button'|trans }}</a>
                     </div>
                 </div>
             </div>
 
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100">
-                    <img src="https://picsum.photos/400/250?random=3" class="card-img-top" alt="Tournaments">
+                    <img src="https://picsum.photos/400/250?random=3" class="card-img-top" alt="{{ 'tournaments.title'|trans }}">
                     <div class="card-body text-center">
-                        <h5 class="card-title">Tournaments</h5>
-                        <a href="{{ path('app_tournament_index') }}" class="btn btn-success">Go to Tournaments</a>
+                        <h5 class="card-title">{{ 'tournaments.title'|trans }}</h5>
+                        <a href="{{ path('app_tournament_index', {'_locale': app.request.locale}) }}" class="btn btn-success">{{ 'tournaments.button'|trans }}</a>
                     </div>
                 </div>
             </div>
